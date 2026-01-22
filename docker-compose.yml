@@ -1,0 +1,14 @@
+services:
+  movie-db:
+    build: .
+    container_name: personal-movie-db
+    ports:
+      - "8080:8080"
+    volumes:
+      # This maps your local folder './data' to the container's '/app/data'
+      - ./data:/app/data
+    environment:
+      # Overriding the SQLite path to point to the persistent volume
+      - SPRING_DATASOURCE_URL=jdbc:sqlite:/app/data/movies.db
+      - OMDB_API_KEY=${OMDB_API_KEY}
+    restart: unless-stopped
